@@ -36,6 +36,7 @@ defmodule Styler.StyleCase do
       alias Styler.Zipper
 
       expected = String.trim(expected)
+      # FORK: test index - style/3 now returns test_info as third element
       {styled_ast, styled, styled_comments} = style(before, @filename)
 
       if styled != expected and ExUnit.configuration()[:trace] do
@@ -136,7 +137,8 @@ defmodule Styler.StyleCase do
 
   def style(code, filename \\ "testfile") do
     {ast, comments} = Styler.string_to_ast(code)
-    {styled_ast, comments} = Styler.style({ast, comments}, filename, on_error: :raise)
+    # FORK: test index - style/3 now returns {ast, comments, test_info}
+    {styled_ast, comments, _test_info} = Styler.style({ast, comments}, filename, on_error: :raise)
 
     try do
       styled_code = styled_ast |> Styler.ast_to_string(comments) |> String.trim_trailing("\n")

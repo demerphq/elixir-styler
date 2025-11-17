@@ -24,3 +24,6 @@ formatter-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/
+
+# Lexical IDE files
+/.lexical/

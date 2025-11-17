@@ -27,7 +27,9 @@ defmodule Styler do
     Styler.Style.Defs,
     Styler.Style.Blocks,
     Styler.Style.Configs,
-    Styler.Style.CommentDirectives
+    Styler.Style.CommentDirectives,
+    # FORK: test index - collect test metadata
+    Styler.Style.TestCollector
   ]
 
   @doc false
@@ -36,13 +38,21 @@ defmodule Styler do
     Styler.Config.set(opts)
     zipper = Zipper.zip(ast)
 
-    {{ast, _}, comments} =
-      Enum.reduce(@styles, {zipper, comments}, fn style, {zipper, comments} ->
-        context = %{comments: comments, file: file}
+    # FORK: test index - initialize test_info in context
+    initial_context = %{comments: comments, file: file}
 
+    initial_context =
+      if Styler.Config.get(:test_index_enabled) do
+        Map.put(initial_context, :test_info, %{module_tags: [], tests: [], describe_stack: [], doctests: []})
+      else
+        initial_context
+      end
+
+    {{ast, _}, final_context} =
+      Enum.reduce(@styles, {zipper, initial_context}, fn style, {zipper, context} ->
         try do
-          {zipper, %{comments: comments}} = Zipper.traverse_while(zipper, context, &style.run/2)
-          {zipper, comments}
+          {zipper, context} = Zipper.traverse_while(zipper, context, &style.run/2)
+          {zipper, context}
         rescue
           exception ->
             exception = StyleError.exception(exception: exception, style: style, file: file)
@@ -57,7 +67,12 @@ defmodule Styler do
         end
       end)
 
-    {ast, comments}
+    comments = final_context.comments
+    # FORK: test index - extract test_info from context
+    test_info = Map.get(final_context, :test_info)
+
+    # FORK: test index - return test_info as third element (or nil if disabled)
+    {ast, comments, test_info}
   end
 
   @impl Format
@@ -68,12 +83,24 @@ defmodule Styler do
     file = formatter_opts[:file]
     styler_opts = formatter_opts[:styler] || []
 
-    {ast, comments} =
+    {ast, comments, test_info} =
       input
       |> string_to_ast(to_string(file))
       |> style(file, styler_opts)
 
+    # FORK: test index - update index if enabled and this is a test file
+    if Styler.Config.get(:test_index_enabled) && test_file?(file) do
+      # Update per-file index (with mtime check)
+      Styler.TestIndex.update(file, test_info, styler_opts)
+    end
+
     ast_to_string(ast, comments, formatter_opts)
+  end
+
+  # FORK: test index - helper to check if file is a test file
+  defp test_file?(file) do
+    file_str = to_string(file)
+    String.contains?(file_str, "test/") and String.ends_with?(file_str, "_test.exs")
   end
 
   @doc false

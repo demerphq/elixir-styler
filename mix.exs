@@ -41,7 +41,9 @@ defmodule Styler.MixProject do
 
   defp deps do
     [
-      {:ex_doc, "~> 0.31", runtime: false, only: :dev}
+      {:ex_doc, "~> 0.31", runtime: false, only: :dev},
+      # FORK: test index - JSON encoding/decoding for test index files
+      {:jason, "~> 1.4", runtime: true}
     ]
   end
 

@@ -43,8 +43,15 @@ defmodule Styler.Config do
       end)
       |> MapSet.union(@stdlib)
 
+    # FORK: test index - add test index config
+    index_enabled = Keyword.get(config, :test_index_enabled, true)
+    index_base_dir = config[:test_index_base_dir] || "test"
+
     :persistent_term.put(@key, %{
-      lifting_excludes: excludes
+      lifting_excludes: excludes,
+      # FORK: test index - add test index config
+      test_index_enabled: index_enabled,
+      test_index_base_dir: index_base_dir
     })
   end
 
@@ -52,5 +59,16 @@ defmodule Styler.Config do
     @key
     |> :persistent_term.get()
     |> Map.fetch!(key)
+  rescue
+    # FORK: test index - handle missing test_index keys gracefully for upstream compatibility
+    e in [KeyError] ->
+      if key in [:test_index_enabled, :test_index_base_dir] do
+        case key do
+          :test_index_enabled -> true
+          :test_index_base_dir -> "test"
+        end
+      else
+        reraise e, __STACKTRACE__
+      end
   end
 end

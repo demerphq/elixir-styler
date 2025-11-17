@@ -1,0 +1,91 @@
+{
+  "directory": "/Users/demerphq/git_tree/elixir-styler/test/mix/tasks",
+  "files": {
+    "test.index_test.exs": {
+      "module_tags": [],
+      "tests": [
+        {
+          "line": 397,
+          "name": "handles multiple directories",
+          "tags": []
+        },
+        {
+          "line": 386,
+          "name": "handles invalid JSON gracefully",
+          "tags": []
+        },
+        {
+          "line": 376,
+          "name": "handles missing index files gracefully",
+          "tags": []
+        },
+        {
+          "line": 356,
+          "name": "returns empty output when no matches",
+          "tags": []
+        },
+        {
+          "line": 330,
+          "name": "handles describe-level tags",
+          "tags": []
+        },
+        {
+          "line": 307,
+          "name": "handles test-level tags",
+          "tags": []
+        },
+        {
+          "line": 277,
+          "name": "combines multiple filters",
+          "tags": []
+        },
+        {
+          "line": 242,
+          "name": "filters by directory path",
+          "tags": []
+        },
+        {
+          "line": 215,
+          "name": "filters by file path",
+          "tags": []
+        },
+        {
+          "line": 195,
+          "name": "filters by --name-pattern alias -n",
+          "tags": []
+        },
+        {
+          "line": 167,
+          "name": "filters by --name-pattern",
+          "tags": []
+        },
+        {
+          "line": 142,
+          "name": "filters by --include tag",
+          "tags": []
+        },
+        {
+          "line": 117,
+          "name": "filters by --exclude tag",
+          "tags": []
+        },
+        {
+          "line": 91,
+          "name": "filters by --only tag with value",
+          "tags": []
+        },
+        {
+          "line": 66,
+          "name": "filters by --only tag",
+          "tags": []
+        },
+        {
+          "line": 41,
+          "name": "outputs all test files when no filters provided",
+          "tags": []
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

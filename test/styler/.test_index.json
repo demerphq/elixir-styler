@@ -1,0 +1,76 @@
+{
+  "directory": "/Users/demerphq/git_tree/elixir-styler/test/styler",
+  "files": {
+    "test_index_test.exs": {
+      "module_tags": [],
+      "tests": [
+        {
+          "line": 200,
+          "name": "writes index data as pretty JSON",
+          "tags": []
+        },
+        {
+          "line": 192,
+          "name": "returns nil if file is invalid JSON",
+          "tags": []
+        },
+        {
+          "line": 188,
+          "name": "returns nil if file doesn't exist",
+          "tags": []
+        },
+        {
+          "line": 181,
+          "name": "reads and parses existing index",
+          "tags": []
+        },
+        {
+          "line": 155,
+          "name": "skips update if index is current",
+          "tags": []
+        },
+        {
+          "line": 114,
+          "name": "updates existing index file",
+          "tags": []
+        },
+        {
+          "line": 89,
+          "name": "creates new index file with test info",
+          "tags": []
+        },
+        {
+          "line": 77,
+          "name": "returns true if force update env var is set",
+          "tags": []
+        },
+        {
+          "line": 66,
+          "name": "returns false if directory is older than index",
+          "tags": []
+        },
+        {
+          "line": 62,
+          "name": "returns true if index doesn't exist",
+          "tags": []
+        },
+        {
+          "line": 52,
+          "name": "returns filename relative to directory",
+          "tags": []
+        },
+        {
+          "line": 43,
+          "name": "extracts directory from file path",
+          "tags": []
+        },
+        {
+          "line": 33,
+          "name": "returns path in same directory as test file",
+          "tags": []
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

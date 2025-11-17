@@ -1,0 +1,41 @@
+{
+  "directory": "/Users/demerphq/git_tree/elixir-styler/test/style",
+  "files": {
+    "test_collector_test.exs": {
+      "module_tags": [],
+      "tests": [
+        {
+          "line": 137,
+          "name": "combines module, describe, and test tags",
+          "tags": []
+        },
+        {
+          "line": 112,
+          "name": "collects describe tags",
+          "tags": []
+        },
+        {
+          "line": 91,
+          "name": "collects test name",
+          "tags": []
+        },
+        {
+          "line": 70,
+          "name": "collects @tag with value",
+          "tags": []
+        },
+        {
+          "line": 48,
+          "name": "collects @tag before test",
+          "tags": []
+        },
+        {
+          "line": 24,
+          "name": "collects @moduletag",
+          "tags": []
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}
